@@ -18,3 +18,9 @@
 `node server.js` 仅运行面板，默认尝试连接 `127.0.0.1:3000` 上配置 `SUBFOLDER=/desktop/` 的 Webtop。没有 Webtop 时会如实显示离线；预览不是云电脑本身。
 
 参考：[Webtop 官方文档](https://docs.linuxserver.io/images/docker-webtop/)、[Selkies 反向代理文档](https://docs.linuxserver.io/selkies/user-guide/reverse-proxy/)。
+
+## GitHub Pages 网页入口
+
+仓库包含 `.github/workflows/pages.yml`，用于把 `pages/` 部署到 GitHub Pages。在仓库 Settings → Pages 中将 Build and deployment 的 Source 设置为 **GitHub Actions**，推送到 main 后自动部署。入口地址通常为 `https://wzh131213-dev.github.io/ydn/`。
+
+**GitHub Pages 只托管静态网页，不能启动 Docker、Node 服务或 Linux 桌面。**你仍需按照上面的步骤在自己的服务器启动 Webtop，并通过 VPN 或受保护的 HTTPS 反向代理提供安全访问。在 Pages 网页里配置该服务器的 HTTPS 地址后，连接按钮会打开服务器的登录页面；页面不会自动创建或检测云电脑。服务器地址只存储于当前浏览器，不要在地址中放入账号、密码或令牌。请勿将没有额外访问保护的云桌面公开到互联网。
