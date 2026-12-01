@@ -21,6 +21,6 @@
 
 ## GitHub Pages 网页入口
 
-仓库包含 `.github/workflows/pages.yml`，用于把 `pages/` 部署到 GitHub Pages。在仓库 Settings → Pages 中将 Build and deployment 的 Source 设置为 **GitHub Actions**，推送到 main 后自动部署。入口地址通常为 `https://wzh131213-dev.github.io/ydn/`。
+仓库包含 `.github/workflows/pages.yml`，用于把根目录的 `index.html` 和 `pages/` 静态资源部署到 GitHub Pages。在仓库 Settings → Pages 中将 Build and deployment 的 Source 设置为 **GitHub Actions**，推送到 main 后自动部署。入口地址通常为 `https://wzh131213-dev.github.io/ydn/`。
 
 **GitHub Pages 只托管静态网页，不能启动 Docker、Node 服务或 Linux 桌面。**你仍需按照上面的步骤在自己的服务器启动 Webtop，并通过 VPN 或受保护的 HTTPS 反向代理提供安全访问。在 Pages 网页里配置该服务器的 HTTPS 地址后，连接按钮会打开服务器的登录页面；页面不会自动创建或检测云电脑。服务器地址只存储于当前浏览器，不要在地址中放入账号、密码或令牌。请勿将没有额外访问保护的云桌面公开到互联网。
