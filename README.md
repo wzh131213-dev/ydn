@@ -1,1 +1,20 @@
 # ydn
+
+# 云间 Cloud · 网页云电脑
+
+使用 [LinuxServer.io Webtop](https://github.com/linuxserver/docker-webtop) 开源项目提供 Ubuntu XFCE 桌面，并使用自制网页面板与同源 HTTP / WebSocket 代理。Webtop 是容器桌面，不是独立虚拟机。Webtop 的仓库许可证为 GPL-3.0；请参照上游仓库了解镜像及组件许可。
+
+## 在有 Docker 的电脑或服务器上运行
+
+1. 安装 Docker 和 Docker Compose 插件。
+2. 复制配置：`cp .env.example .env`。在 `.env` 中修改 `WEBTOP_PASSWORD` 为随机强密码（只使用字母和数字以避免上游替换配置时遇到特殊字符问题），可修改 `WEBTOP_USER`。切勿使用示例密码。
+3. 在这个目录运行：`docker compose up -d --build`。首次需要下载镜像，启动可能需要几分钟。
+4. 在运行 Docker 的电脑访问 `http://127.0.0.1:8080`，点击「进入桌面」，在网页登录表单中输入 `.env` 里的用户名和密码。面板验证 Webtop 账号后创建有效期 12 小时的内存会话；重启面板后需要重新登录。为支持限制 Cookie 的嵌入式浏览器，桌面地址包含秘密会话令牌，任何拿到地址的人在有效期内均可访问桌面：不要分享或公开该地址。桌面数据持久化在 `webtop-data/`。停止：`docker compose down`；更新：`docker compose pull && docker compose up -d --build`。
+
+默认只监听宿主机回环地址。远程使用推荐先通过 VPN 或 SSH 端口转发访问，例如在自己的电脑执行 `ssh -L 8080:127.0.0.1:8080 用户名@服务器地址`，再打开本地 `http://127.0.0.1:8080`。要提供公网访问，必须额外配置 HTTPS、身份验证与访问控制，切勿直接把 HTTP 端口暴露到公网。上游建议使用额外的反向代理认证层。Webtop 桌面拥有容器内的广泛权限，应只允许可信用户访问。浏览器音频、剪贴板等能力在非安全上下文中可能受限。
+
+## 开发预览
+
+`node server.js` 仅运行面板，默认尝试连接 `127.0.0.1:3000` 上配置 `SUBFOLDER=/desktop/` 的 Webtop。没有 Webtop 时会如实显示离线；预览不是云电脑本身。
+
+参考：[Webtop 官方文档](https://docs.linuxserver.io/images/docker-webtop/)、[Selkies 反向代理文档](https://docs.linuxserver.io/selkies/user-guide/reverse-proxy/)。

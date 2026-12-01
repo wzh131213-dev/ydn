@@ -1,0 +1,24 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8080}:8080"
+    environment:
+      WEBTOP_HOST: webtop
+      WEBTOP_PORT: 3000
+    depends_on:
+      - webtop
+    restart: unless-stopped
+  webtop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Asia/Shanghai}
+      SUBFOLDER: /desktop/
+      CUSTOM_USER: ${WEBTOP_USER:-cloud}
+      PASSWORD: ${WEBTOP_PASSWORD:?请先在 .env 中设置 WEBTOP_PASSWORD}
+    volumes:
+      - ./webtop-data:/config
+    shm_size: "1gb"
+    restart: unless-stopped

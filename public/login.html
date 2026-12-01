@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录云电脑 · 云间 Cloud</title><link rel="stylesheet" href="/style.css"><style>body{min-height:100vh;display:grid;place-items:center;background:#f4f7fd}.login-card{width:min(410px,calc(100% - 32px));padding:38px;background:white;border:1px solid #e9edf4;border-radius:16px;box-shadow:0 16px 50px #7693cc18}.login-card .brand{margin:0 0 36px}.login-card h1{font-size:23px;margin:0 0 10px}.login-card p{font-size:13px;color:#92a0b4;line-height:1.8;margin:0 0 25px}.login-card label{display:block;font-size:12px;font-weight:700;margin:17px 0 8px}.login-card input{width:100%;border:1px solid #e3e9f2;border-radius:8px;padding:13px;font:inherit;outline:none}.login-card input:focus{border-color:#7899eb;box-shadow:0 0 0 3px #edf2ff}.login-card .launch-btn{width:100%;margin-top:22px;padding:14px}.login-card .error{color:#cc5d64;font-size:12px;margin-top:12px;min-height:16px}.back{display:block;color:#8d9db5;font-size:12px;text-align:center;margin-top:20px}</style></head><body><main class="login-card"><a class="brand" href="/"><span class="brandmark"><svg viewBox="0 0 32 32" fill="none"><path d="M8 22.5h16a5.5 5.5 0 0 0 .2-11A8.5 8.5 0 0 0 8 13a4.8 4.8 0 0 0 0 9.5Z" fill="white"/></svg></span><span>云间 <small>CLOUD</small></span></a><h1>登录你的云电脑</h1><p>输入云电脑的用户名和密码。登录后即可进入桌面。</p><form id="form"><label for="username">用户名</label><input id="username" autocomplete="username" required autofocus><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required><div class="error" id="error" role="alert"></div><button class="launch-btn" type="submit">登录并进入桌面 →</button></form><a href="/" class="back">← 返回工作空间</a></main><script>
+const form=document.querySelector('#form'), error=document.querySelector('#error');
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); error.textContent=''; const button=form.querySelector('button');button.disabled=true;button.textContent='正在登录…';
+  try{
+    const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.querySelector('#username').value,password:document.querySelector('#password').value})});
+    const data=await res.json(); if(!res.ok)throw new Error(data.error||'登录失败');
+    if(!data.desktopPath || !/^\/session\/[a-f0-9]{64}\/desktop\/$/.test(data.desktopPath))throw new Error('无法建立会话，请刷新后重试。');
+    document.querySelector('h1').textContent='登录成功';
+    document.querySelector('p').textContent='如果没有自动进入桌面，请点击下方按钮。请勿分享桌面地址。';
+    form.hidden=true;
+    const link=document.createElement('a');link.href=data.desktopPath;link.textContent='点击进入云桌面 →';link.className='launch-btn';link.style.cssText='display:block;text-align:center;margin-top:24px;padding:14px';
+    form.after(link);
+    setTimeout(()=>{window.location.href=data.desktopPath},300);
+  }catch(err){error.textContent=err.message||'网络异常，请重试。';button.disabled=false;button.textContent='登录并进入桌面 →';}
+});
+</script></body></html>
