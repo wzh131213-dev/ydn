@@ -70,7 +70,7 @@ function proxy(req,res,loginSession,upstreamPath,sessionPrefix) {
   const upstream = http.request({hostname:host, port:targetPort, path:upstreamPath || req.url, method:req.method, headers}, response => {
     if(response.statusCode===401){response.resume();res.writeHead(302,{Location:'/login.html','Cache-Control':'no-store'});return res.end();}
     const outHeaders={...response.headers,'referrer-policy':'no-referrer','cache-control':'no-store'};
-    if(sessionPrefix && outHeaders.location && outHeaders.location.startsWith('/desktop/'))outHeaders.location=sessionPrefix+outHeaders.location;
+    if(sessionPrefix && outHeaders.location){try{const loc=new URL(outHeaders.location,`http://${host}:${targetPort}`);if(loc.pathname.startsWith('/desktop/'))outHeaders.location=sessionPrefix+loc.pathname+loc.search;}catch{}}
     res.writeHead(response.statusCode, outHeaders); response.pipe(res);
   });
   upstream.on('error', () => { if(!res.headersSent) res.writeHead(502, {'Content-Type':'text/plain; charset=utf-8'}); res.end('云桌面服务未启动，请参考部署指南。'); });
