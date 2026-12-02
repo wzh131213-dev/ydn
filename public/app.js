@@ -7,7 +7,7 @@ async function check() {
   catch {reachable=false;}
   badge.className='badge '+(reachable?'online':'offline'); badge.innerHTML=reachable?'<i></i> 服务可访问':'<i></i> 未连接';
   statusText.textContent=reachable?'服务可访问':'等待服务启动';
-  $('#guideMessage').textContent=reachable?'服务已响应，可以尝试连接桌面并按提示登录。':'首次使用？部署 Webtop 服务后，即可在这里连接你的桌面。';
+  $('#guideMessage').textContent=reachable?'服务已响应，点击「进入桌面」连接桌面并按提示登录。':'服务未就绪，请在 Cloud Shell 中运行 ./cloud-shell-start.sh 后刷新。';
 }
 function connect(){ if(reachable) window.location.href='/desktop/'; else $('#guideDialog').showModal(); }
 $('#connect').addEventListener('click',connect); $('#heroConnect').addEventListener('click',connect);
